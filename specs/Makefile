@@ -3,6 +3,7 @@
 
 ASCIIDOC ?= asciidoctor
 PYTHON ?= python3
+DOS2UNIX ?= dos2unix
 SPIRV ?= ../tools/spirv/build/install/bin/spirv
 
 LINKS_CHECK = ../tools/checklinks/checklinks.py
@@ -65,7 +66,7 @@ $(AUTO_FILES) : unified-version-info
 SPIRV.html: $(SPIRV_FILES)
 	touch $<
 	$(ASCIIDOC) $(ASCIIDOC_HTML_OPTIONS) -o $@ $<
-	dos2unix $@ 2> /dev/null
+	$(DOS2UNIX) $@ 2> /dev/null
 
 SPIRV.pdf: $(SPIRV_FILES)
 	$(ASCIIDOC) $(ASCIIDOC_PDF_OPTIONS) -o $@ $<
@@ -73,15 +74,15 @@ SPIRV.pdf: $(SPIRV_FILES)
 
 binary.adoc: $(SPIRV) $(JSON_PATH)
 	$(SPIRV) -p $(JSON_PATH) > binary.adoc
-	dos2unix $@ 2> /dev/null
+	$(DOS2UNIX) $@ 2> /dev/null
 
 GLSLGenerated.adoc: $(SPIRV)
 	$(SPIRV) -s GLSL $(JSON_PATH) > $@
-	dos2unix $@ 2> /dev/null
+	$(DOS2UNIX) $@ 2> /dev/null
 
 GLSL.std.450.html: $(GLSL_FILES)
 	$(ASCIIDOC) $(ASCIIDOC_HTML_OPTIONS) -o $@ $<
-	dos2unix $@ 2> /dev/null
+	$(DOS2UNIX) $@ 2> /dev/null
 
 GLSL.std.450.pdf: $(GLSL_FILES)
 	$(ASCIIDOC) $(ASCIIDOC_PDF_OPTIONS) -o $@ $<
@@ -89,11 +90,11 @@ GLSL.std.450.pdf: $(GLSL_FILES)
 
 OpenCLGenerated.adoc: $(SPIRV)
 	$(SPIRV) -s OpenCL $(JSON_PATH) > $@
-	dos2unix $@ 2> /dev/null
+	$(DOS2UNIX) $@ 2> /dev/null
 
 OpenCL.std.html: $(OPENCL_FILES)
 	$(ASCIIDOC) $(ASCIIDOC_HTML_OPTIONS) -o $@ $<
-	dos2unix $@ 2> /dev/null
+	$(DOS2UNIX) $@ 2> /dev/null
 
 OpenCL.std.pdf: $(OPENCL_FILES)
 	$(ASCIIDOC) $(ASCIIDOC_PDF_OPTIONS) -o $@ $<
@@ -102,7 +103,7 @@ OpenCL.std.pdf: $(OPENCL_FILES)
 ### Debug info
 DebugInfo.html: $(DEBUG_INFO_FILES)
 	$(ASCIIDOC) $(ASCIIDOC_HTML_OPTIONS) -o $@ $<
-	dos2unix $@ 2> /dev/null
+	$(DOS2UNIX) $@ 2> /dev/null
 
 DebugInfo.pdf: $(DEBUG_INFO_FILES)
 	$(ASCIIDOC) $(ASCIIDOC_PDF_OPTIONS) -o $@ $<
@@ -111,7 +112,7 @@ DebugInfo.pdf: $(DEBUG_INFO_FILES)
 ### OpenCL.DebugInfo.100
 OpenCL.DebugInfo.100.html: $(OPENCL_DEBUG_INFO_FILES)
 	$(ASCIIDOC) $(ASCIIDOC_HTML_OPTIONS) -o $@ $<
-	dos2unix $@ 2> /dev/null
+	$(DOS2UNIX) $@ 2> /dev/null
 
 OpenCL.DebugInfo.100.pdf: $(OPENCL_DEBUG_INFO_FILES)
 	$(ASCIIDOC) $(ASCIIDOC_PDF_OPTIONS) -o $@ $<
@@ -123,7 +124,7 @@ headers: $(BUILD_HEADERS) $(JSON_PATH)
 
 MachineReadableGrammar.html: MachineReadableGrammar.adoc
 	$(ASCIIDOC) $(ASCIIDOC_HTML_OPTIONS) -o $@ $<
-	dos2unix $@ 2> /dev/null
+	$(DOS2UNIX) $@ 2> /dev/null
 
 MachineReadableGrammar.pdf: MachineReadableGrammar.adoc
 	$(ASCIIDOC) $(ASCIIDOC_PDF_OPTIONS) -o $@ $<
@@ -216,3 +217,5 @@ CLEAN_ANTORA_PATHS = \
 clean_antora:
 	rm -rf $(CLEAN_ANTORA_PATHS)
 
+test:
+	echo D2U = $(DOS2UNIX)
