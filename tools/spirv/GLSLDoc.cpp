@@ -446,7 +446,11 @@ void FillParameters()
                               " _edge0_ < _x_ < _edge1_."
                               " This is equivalent to:"
                               GAP "_t_ * _t_ * (3 - 2 * _t_), where _t_ = clamp ((_x_ - _edge0_) / (_edge1_ - _edge0_), 0, 1)"
-                              GAP "The resulting value is _poison_ if _edge0_ {ge} _edge1_."
+                              GAP "The resulting value is _poison_ if _edge0_ {ge} _edge1_, if _x_, _edge0_ or _edge1_ is a"
+                              " NaN, if _edge0_ or _edge1_ is infinite, or if _edge1_ - _edge0_ overflows the"
+                              " argument type."
+                              " The resulting value is also _poison_ if the infinitely precise result of either _edge1_ -"
+                              " _edge0_ or _x_ - _edge0_ is nonzero but rounds to zero or is flushed to zero."
                               FLOAT_OPS
                               ALL_MATCHINGS
                               COMPONENT_WISE;
