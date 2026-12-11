@@ -8,8 +8,8 @@ changes:
 
 === Changes from Version 1.00, Revision 9
 
- - Khronos Vulkan issue #652: Remove statements about matrix offsets and padding. These are described correctly in the Vulkan API specifications.
- - Khronos SPIR-V issue #113: Remove the "By Default" statements in <<FP_Rounding_Mode, FP Rounding Mode>>.
+ - Khronos Vulkan Issue #652: Remove statements about matrix offsets and padding. These are described correctly in the Vulkan API specifications.
+ - Khronos SPIR-V Issue #113: Remove the "By Default" statements in <<FP_Rounding_Mode, FP Rounding Mode>>.
    These should be properly specified by the client API.
  - Add extension enumerants for
    * SPV_KHR_16bit_storage

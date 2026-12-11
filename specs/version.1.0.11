@@ -11,11 +11,11 @@ changes:
  - Add *HLSL* <<Source_Language, *source language*>>.
  - Add *StorageBuffer* <<Storage_Class, *storage class*>>.
  - Add *StorageBuffer16BitAccess*,  *UniformAndStorageBuffer16BitAccess*, *VariablePointersStorageBuffer*, and *VariablePointers* <<Capability, capabilities>>.
- - Khronos SPIR-V issue #163: Be more clear that <<OpTypeStruct, *OpTypeStruct*>> allows zero members.
+ - Khronos SPIR-V Issue #163: Be more clear that <<OpTypeStruct, *OpTypeStruct*>> allows zero members.
    Also affects *ArrayStride* and *Offset* decoration <<Validation, validation rules>>.
- - Khronos SPIR-V issue #159: List allowed *AtomicCounter* instructions with the *AtomicStorage* <<Capability, capability>> rather than the validation rules.
- - Khronos SPIR-V issue #36: Describe more clearly the type of _ND Range_ in <<OpGetKernelNDrangeSubGroupCount, *OpGetKernelNDrangeSubGroupCount*>>,
+ - Khronos SPIR-V Issue #159: List allowed *AtomicCounter* instructions with the *AtomicStorage* <<Capability, capability>> rather than the validation rules.
+ - Khronos SPIR-V Issue #36: Describe more clearly the type of _ND Range_ in <<OpGetKernelNDrangeSubGroupCount, *OpGetKernelNDrangeSubGroupCount*>>,
    <<OpGetKernelNDrangeMaxSubGroupSize, *OpGetKernelNDrangeMaxSubGroupSize*>>, and <<OpEnqueueKernel, *OpEnqueueKernel*>>.
- - Khronos SPIR-V issue #128: Be clear the <<OpDot, *OpDot*>> operates only on vectors.
- - Khronos SPIR-V issue #80: Loop headers must dominate their continue target. See <<StructuredControlFlow, Structured Control Flow>>.
- - Khronos SPIR-V issue #150 allow *UniformConstant* <<Storage_Class, storage-class>> variables to have initializers, depending on the client API.
+ - Khronos SPIR-V Issue #128: Be clear the <<OpDot, *OpDot*>> operates only on vectors.
+ - Khronos SPIR-V Issue #80: Loop headers must dominate their continue target. See <<StructuredControlFlow, Structured Control Flow>>.
+ - Khronos SPIR-V Issue #150 allow *UniformConstant* <<Storage_Class, storage-class>> variables to have initializers, depending on the client API.

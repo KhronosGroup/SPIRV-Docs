@@ -55,10 +55,6 @@ changes:
 - Fix Khronos SPIR-V Issues:
   * #912: Clarify that a floating-point type in the GLSL and OpenCL extended instruction
     sets is an *OpTypeFloat* using the IEEE 754 encoding.
-  * GitHub #378: Clarify that <<Image_Operands,*MakeTexelVisible*>> is only valid with
-    <<OpImageRead,*OpImageRead*>> and <<OpImageSparseRead,*OpImageSparseRead*>>, not all
-    instructions reading images without a sampler. Similarly clarify that *MakeTexelAvailable*
-    is only valid with <<OpImageWrite,*OpImageWrite*>>.
   * !355: Clarify <<OpDecorateId,*OpDecorateId*>> cannot be used with <<OpDecorationGroup,*OpDecorationGroup*>>
     and that all *Extra Operands* must be defined before _Target_.
   * #879: Fix missing *Subgroup* <<Scope,scope>> restriction on <<OpGroupNonUniformBallot,*OpGroupNonUniformBallot*>>
@@ -77,7 +73,11 @@ changes:
   * !373: Remove the _Qualifier_ operand from <<OpCreatePipeFromPipeStorage,*OpCreatePipeFromPipeStorage*>>;
     the access qualifier is already encoded in the result type.
 
-- Fix SPIR-V Registry Issues:
-  * #383: Clarify that the `capabilities` list in the machine-readable grammar
+- Fix GitHub SPIRV-Registry Issues:
+  * {spirv-registry-url}/issues/378[#378]: Clarify that <<Image_Operands,*MakeTexelVisible*>> is only valid with
+    <<OpImageRead,*OpImageRead*>> and <<OpImageSparseRead,*OpImageSparseRead*>>, not all
+    instructions reading images without a sampler. Similarly clarify that *MakeTexelAvailable*
+    is only valid with <<OpImageWrite,*OpImageWrite*>>.
+  * {spirv-registry-url}/issues/383[#383]: Clarify that the `capabilities` list in the machine-readable grammar
     is an OR condition -- at least one of the named capabilities must be declared, not all
     of them.
