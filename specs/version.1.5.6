@@ -29,8 +29,8 @@ changes:
 - Clarify that <<OpFDiv, *OpFDiv*>> has a defined result when the divisor is 0. (MR !195.)
 - Fix <<Execution_Mode, execution-mode>> table to show all 3 operands for *LocalSizeHintId*.
 - Fix GitHub SPIRV-Registry issues:
- * #79: Clarify the definitions of *StorageImageMultisample* and *ImageMSArray* <<Capability, capabilities>>.
-- Fix Khronos issues:
+ * {spirv-registry-url}/issues/79[#79]: Clarify the definitions of *StorageImageMultisample* and *ImageMSArray* <<Capability, capabilities>>.
+- Fix Khronos SPIR-V issues:
  * #351: <<OpUDiv, *OpUDiv*>> and <<OpUMod, *OpUMod*>> have undefined behavior if the divisor is 0.
  * #621: Clarify the definition of the _Sampled_ operand for <<OpTypeImage,*OpTypeImage*>>.
  * #611: Clarifying <<Literal, string literals>> are case sensitive for comparisons.
@@ -66,5 +66,5 @@ changes:
          to compare pointers that point into different storage buffers using <<OpPtrEqual, *OpPtrEqual*>>
          and <<OpPtrNotEqual, *OpPtrNotEqual*>>.
 - Changes from public headers
- * PR #240: Remove the *Kernel* capability from <<FP_Fast_Math_Mode, fast-math flags>>.
- * PR #257: Remove the *Shader* implicit declaration from <<Capability, SPV_EXT_shader_atomic_float_add capabilities>>.
+ * GitHub SPIRV-Headers PR {spirv-headers-url}/pull/240[#240]: Remove the *Kernel* capability from <<FP_Fast_Math_Mode, fast-math flags>>.
+ * GitHub SPIRV-Headers PR {spirv-headers-url}/pull/257[#257]: Remove the *Shader* implicit declaration from <<Capability, SPV_EXT_shader_atomic_float_add capabilities>>.

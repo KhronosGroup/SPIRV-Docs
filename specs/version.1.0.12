@@ -8,9 +8,9 @@ changes:
 
 === Changes from Version 1.00, Revision 11
 
-- Public issue #2: Disallow the *Cube* dimension from use with the *Offset*, *ConstOffset*, and *ConstOffset*
+- GitHub SPIRV-Headers issue {spirv-headers-url}/issues/2[#2]: Disallow the *Cube* dimension from use with the *Offset*, *ConstOffset*, and *ConstOffset*
   <<Image_Operands, image operands>>.
-- Public issue #48: <<OpConvertPtrToU, *OpConvertPtrToU*>> only returns a scalar, not a vector.
+- GitHub SPIRV-Headers issue {spirv-headers-url}/issues/48[#48]: <<OpConvertPtrToU, *OpConvertPtrToU*>> only returns a scalar, not a vector.
 - Khronos SPIR-V issue #130: Be more clear which masks are literal and which are not.
 - Khronos SPIR-V issue #154: Clarify only one of the listed <<Capabilities, *Capabilities*>> needs to be declared to use a feature that lists multiple capabilities.
   The non-declared capabilities need not be supported by the underlying implementation.
