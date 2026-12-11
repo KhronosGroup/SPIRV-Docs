@@ -24,12 +24,12 @@ changes:
   in <<ValidDefined, Validity and Defined Behavior>>.
   This also changed a number of uses of these terms throughout the specifications
   to be consistent with these definitions.
- * Main issue for this: Khronos SPIR-V issue #540.
- * Addresses Khronos SPIR-V issues #542, #540, #545, #546, #547, and #548.
- * Khronos SPIR-V issue #491: For <<OpConvertFToU, *OpConvertFToU*>> and <<OpConvertFToS, *OpConvertFToS*>>, behavior is undefined if
+ * Main issue for this: Khronos SPIR-V Issue #540.
+ * Addresses Khronos SPIR-V Issues #542, #540, #545, #546, #547, and #548.
+ * Khronos SPIR-V Issue #491: For <<OpConvertFToU, *OpConvertFToU*>> and <<OpConvertFToS, *OpConvertFToS*>>, behavior is undefined if
   _Result Type_ is not wide enough to hold the converted value.
- * Khronos SPIR-V issue #591: Module validity does not depend on the default values of <<SpecializationSection, specialization constants>>.
-- Fix Khronos SPIR-V issues:
+ * Khronos SPIR-V Issue #591: Module validity does not depend on the default values of <<SpecializationSection, specialization constants>>.
+- Fix Khronos SPIR-V Issues:
  * #214: LoD and gather <<Image, Image Instructions>> need non-multisampled images (_MS_ of 0), while others
    that provide a _Sample_ <<Image_Operands, Image Operand>> need a multisampled image (_MS_ of 1).
  * #324: For several <<Capability, Capabilities>>, explicitly list the values <<OpTypeImage, *OpTypeImage*>>

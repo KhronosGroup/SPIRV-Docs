@@ -10,7 +10,7 @@ changes:
 === Changes from Version 1.5
 
 - New Functionality:
- * Khronos SPIR-V issue #515: The <<FP_Fast_Math_Mode, *FPFastMathMode*>> decoration may now be used with <<OpFNegate, *OpFNegate*>>,
+ * Khronos SPIR-V Issue #515: The <<FP_Fast_Math_Mode, *FPFastMathMode*>> decoration may now be used with <<OpFNegate, *OpFNegate*>>,
                               with the binary floating-point comparison instructions
                               (including <<OpOrdered, *OpOrdered*>> and <<OpUnordered, *OpUnordered*>>),
                               and with <<OpExtInst, *OpExtInst*>> where expressly permitted by the extended instruction set.
@@ -25,7 +25,7 @@ changes:
   Instead of using *OpIsHelperInvocationEXT*, modules should use *Volatile* loads of
   the *HelperInvocation* <<BuiltIn,built-in variable>>.
 
-- Deprecations and Removals, from Khronos SPIR-V issues:
+- Deprecations and Removals, from Khronos SPIR-V Issues:
  * Removed <<OpLessOrGreater, *OpLessOrGreater*>>.  Use <<OpFOrdNotEqual, *OpFOrdNotEqual*>> instead.
  * #620: The *WorkgroupSize* <<BuiltIn,built-in>> is deprecated starting with version 1.6.
  * #645: The _True Label_ and _False Label_ of an <<OpBranchConditional, *OpBranchConditional*>> must not be the same,
