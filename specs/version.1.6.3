@@ -35,14 +35,14 @@ changes:
  * SPV_EXT_opacity_micromap
 
 - Other changes from public headers
- * Added <<Source_Language, source languages>> HERO_C, NZSL, WGSL, and Slang
- * Removed the *Kernel* enabling capability from the <<Sampler_Addressing_Mode, sampler addressing modes>>.
+ * Added <<Source_Language, source languages>> HERO_C, NZSL, WGSL, and Slang (GitHub SPIRV-Headers PRs {spirv-headers-url}/pull/338[#338], {spirv-headers-url}/pull/357[#357], {spirv-headers-url}/pull/358[#358], {spirv-headers-url}/pull/383[#383])
+ * Removed the *Kernel* enabling capability from the <<Sampler_Addressing_Mode, sampler addressing modes>> (GitHub SPIRV-Headers PR {spirv-headers-url}/pull/378[#378]).
 
-- Fix SPIR-V Registry issues:
- * #72: Be consistent in <<OpTypeBool, *OpTypeBool*>> that SPIR-V can support Booleans in the *UniformConstant* storage class.
- * #197: Clarify that <<OpQuantizeToF16,*OpQuantizeToF16*>> must flush denormalized values to 0.
+- Fix GitHub SPIRV-Registry Issues:
+ * {spirv-registry-url}/issues/72[#72]: Be consistent in <<OpTypeBool, *OpTypeBool*>> that SPIR-V can support Booleans in the *UniformConstant* storage class.
+ * {spirv-registry-url}/issues/197[#197]: Clarify that <<OpQuantizeToF16,*OpQuantizeToF16*>> must flush denormalized values to 0.
 
-- Fix Khronos SPIR-V issues:
+- Fix Khronos SPIR-V Issues:
  * #689: Clarify use of *OpPhi* on *OpTypeImage* in the <<Validation, universal validation rules>>.
  * #708: Remove unused definitions of Break Block, Continue Block and Return Block.
  * #707: Clarify that using a bad _Direction_ in <<OpGroupNonUniformQuadSwap,*OpGroupNonUniformQuadSwap*>>
@@ -74,9 +74,9 @@ changes:
  * #750: Update <<Validation,validation rules>> to reflect support for image and sampler array non-uniform indexing.
 
 - Khronos SPIR-V MRs:
- * #261: Clarify that _Sampled_ operand for <<OpImageSparseFetch, *OpImageSparseFetch*>> is restricted to 1,
+ * !261: Clarify that _Sampled_ operand for <<OpImageSparseFetch, *OpImageSparseFetch*>> is restricted to 1,
   bringing it in line with the constraint for <<OpImageFetch, *OpImageFetch*>>.
- * #280: <<OpControlBarrier, Control barriers>> wait only for active invocations.
+ * !280: <<OpControlBarrier, Control barriers>> wait only for active invocations.
 
 - Deprecations:
  * Issue #756: Deprecated the use of <<BuiltIn, *BuiltIn*>> to decorate a constant to set its value
@@ -84,4 +84,4 @@ changes:
    That is, *WorkgroupSize* is kept but no longer marked as deprecated (it is still required by OpenCL).
    The use of <<BuiltIn, *BuiltIn*>> to decorate a constant to set its value was only for *WorkgroupSize*,
    which has been superseded by the *LocalSizeId* <<Execution_Mode, execution mode>>.
- * MR #277: Deprecated *Simple* <<Memory_Model, memory model>> in favor of *GLSL450*.
+ * MR !277: Deprecated *Simple* <<Memory_Model, memory model>> in favor of *GLSL450*.

@@ -24,3 +24,9 @@ endif::backend-html5[]
 
 // URL prefix for the SPIR-V extensions registry
 :spirv: https://github.khronos.org/SPIRV-Registry/extensions
+
+// URLs of public GitHub repositories, used to link to issues and pull
+// requests in the change log, e.g. {spirv-registry-url}/issues/72[#72]
+:spirv-registry-url: https://github.com/KhronosGroup/SPIRV-Registry
+:spirv-headers-url: https://github.com/KhronosGroup/SPIRV-Headers
+:spirv-docs-url: https://github.com/KhronosGroup/SPIRV-Docs
