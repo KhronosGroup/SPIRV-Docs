@@ -1539,10 +1539,14 @@ void ParameterizeBuiltins(SPIRVersion /*ver*/) {
 
     BuiltInDesc[OpenCLLIB::Smoothstep].opDesc = "Returns 0.0 if _x_ {le} _edge~0~_ and 1.0 if _x_ {ge} _edge~1~_ "
         "and performs smooth Hermite interpolation between 0 and 1, if _edge~0~_ < x < _edge~1~_."
-        GAP " This is equivalent to :" LINE_BREAK
+        GAP "This is equivalent to:" LINE_BREAK
         " t = _fclamp_((_x_ - _edge~0~_) / (_edge~1~_ - _edge~0~_), 0, 1);" LINE_BREAK
-        " return t * t * (3 - 2 * t);"
-        GAP "The resulting values are _poison_ if _edge~0~_ {ge} _edge~1~_ or if _x_, _edge~0~_ or _edge~1~_ is a NaN.";
+        " result = t * t * (3 - 2 * t);"
+        GAP "The resulting values are _poison_ if _edge~0~_ {ge} _edge~1~_, if _x_, _edge~0~_ or _edge~1~_ is a "
+        "NaN, if _edge~0~_ or _edge~1~_ is infinite, or if _edge~1~_ - _edge~0~_ overflows the "
+        "argument type. "
+        "The resulting values are also _poison_ if the infinitely precise result of either _edge~1~_ - "
+        "_edge~0~_ or _x_ - _edge~0~_ is nonzero but rounds to zero or is flushed to zero.";
     BuiltInDesc[OpenCLLIB::Smoothstep].pushResOperand(OperandId, SCALAR_AND_VECTOR, ALL_VEC_SIZE, FPDataType, RES_TYPE);
     BuiltInDesc[OpenCLLIB::Smoothstep].pushOperand(OperandId, SCALAR_AND_VECTOR, ALL_VEC_SIZE, FPDataType, "_edge~0~_");
     BuiltInDesc[OpenCLLIB::Smoothstep].pushOperand(OperandId, SCALAR_AND_VECTOR, ALL_VEC_SIZE, FPDataType, "_edge~1~_");

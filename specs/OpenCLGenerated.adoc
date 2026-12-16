@@ -2609,13 +2609,13 @@ _x_
  +
 Returns 0.0 if _x_ {le} _edge~0~_ and 1.0 if _x_ {ge} _edge~1~_ and performs smooth Hermite interpolation between 0 and 1, if _edge~0~_ < x < _edge~1~_.
 
- This is equivalent to :
+This is equivalent to:
 
  t = _fclamp_((_x_ - _edge~0~_) / (_edge~1~_ - _edge~0~_), 0, 1);
 
- return t * t * (3 - 2 * t);
+ result = t * t * (3 - 2 * t);
 
-The resulting values are _poison_ if _edge~0~_ {ge} _edge~1~_ or if _x_, _edge~0~_ or _edge~1~_ is a NaN.
+The resulting values are _poison_ if _edge~0~_ {ge} _edge~1~_, if _x_, _edge~0~_ or _edge~1~_ is a NaN, if _edge~0~_ or _edge~1~_ is infinite, or if _edge~1~_ - _edge~0~_ overflows the argument type. The resulting values are also _poison_ if the infinitely precise result of either _edge~1~_ - _edge~0~_ or _x_ - _edge~0~_ is nonzero but rounds to zero or is flushed to zero.
 
 
 _Result Type_, _edge~0~_, _edge~1~_ and _x_ must be _floating-point_ or _vector(2,3,4,8,16)_ of _floating-point_ values. 
