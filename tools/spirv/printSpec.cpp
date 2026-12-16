@@ -4517,6 +4517,7 @@ const char* GetOperandDesc(OperandClass operand)
     case OperandComponentType: return "Cooperative Vector Matrix Component Type";
     case OperandTensorOperands: return "Tensor Operands";
     case OperandGatherModes:    return "Gather Modes";
+    case OperandAccessShape:    return "Access Shape";
     case OperandOpcode:                return "Op";
 
     default:                           return "Reserved";
@@ -4770,6 +4771,10 @@ std::set<std::string> ExtensionsNotInRegistry{"SPV_INTEL_debug_module",
                                               "SPV_INTEL_function_variants",
                                               "SPV_INTEL_bindless_images"};
 
+// Most NVX and AMDX extensions live in the NV and AMD directories of the
+// registry, but these have a directory of their own.
+std::set<std::string> ExtensionsInOwnVendorDir{"SPV_AMDX_multi_level_acceleration_structure"};
+
 // Prints a sequence of strings in the style of capabilities.
 template <typename StringList>
 void PrintExtensionStrings(const StringList& container)
@@ -4778,7 +4783,7 @@ void PrintExtensionStrings(const StringList& container)
         const auto& ext = container[r];
         if (!ExtensionsNotInRegistry.count(ext)) {
             std::string vendor = ext.substr(4, ext.find('_', 4) - 4);
-            if (vendor == "NVX" || vendor == "AMDX")
+            if ((vendor == "NVX" || vendor == "AMDX") && !ExtensionsInOwnVendorDir.count(ext))
                 vendor.pop_back();
             printf("{spirv}/%s/%s.html[*%s*]", vendor.c_str(), ext.c_str(), ext.c_str());
         }

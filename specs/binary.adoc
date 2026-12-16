@@ -502,6 +502,9 @@ Also see extension: {spirv}/EXT/SPV_EXT_fragment_shader_interlock.html[*SPV_EXT_
 | 5427  a| *Shader64BitIndexingEXT* 3+| a|*Shader64BitIndexingEXT*
 
 <<Unified, Reserved>>.
+| 5452  a| *EarlyAndLateFragmentTestsEXT* 3+| a|*ShaderEarlyAndLateFragmentTestsEXT*
+
+<<Unified, Reserved>>.
 | 5618  a| *SharedLocalMemorySizeINTEL* 3+| <<Literal,_Literal_>> +
 _Size_ a|*VectorComputeINTEL*
 
@@ -691,8 +694,7 @@ Also see extensions: {spirv}/EXT/SPV_EXT_physical_storage_buffer.html[*SPV_EXT_p
 <<Unified, Reserved>>.
 | 5402  a| *TaskPayloadWorkgroupEXT* a|*MeshShadingEXT*
 
-<<Unified, Missing before>> *version 1.4*.
-
+<<Unified, Reserved>>.
 
 Also see extension: {spirv}/EXT/SPV_EXT_mesh_shader.html[*SPV_EXT_mesh_shader*]
 | 5411  a| *HitObjectAttributeEXT* a|*ShaderInvocationReorderEXT*
@@ -772,7 +774,7 @@ Use filter linear mode when performing a read image operation. a|
 ==== Image Format
 Declarative image format.
 
-Used by <<OpTypeImage,*OpTypeImage*>>.
+Used by <<OpTypeImage,*OpTypeImage*>> and <<OpImageVectorWriteQCOM,*OpImageVectorWriteQCOM*>>.
 // PrintImmediateHeader
 [cols="^.^2,16a,15",role="fixedtable",options="header",width = "100%"]
 |====
@@ -819,6 +821,33 @@ Used by <<OpTypeImage,*OpTypeImage*>>.
 | 39  a| *R8ui* a|*StorageImageExtendedFormats*
 | 40  a| *R64ui* a|*Int64ImageEXT*
 | 41  a| *R64i* a|*Int64ImageEXT*
+| 4510  a| *NV12QCOM* a|*VectorImageOperationsQCOM*
+| 4511  a| *NV12YQCOM* a|*VectorImageOperationsQCOM*
+| 4512  a| *NV12UVQCOM* a|*VectorImageOperationsQCOM*
+| 4513  a| *P010QCOM* a|*VectorImageOperationsQCOM*
+| 4514  a| *P010YQCOM* a|*VectorImageOperationsQCOM*
+| 4515  a| *P010UVQCOM* a|*VectorImageOperationsQCOM*
+| 4516  a| *TP10QCOM* a|*VectorImageOperationsQCOM*
+| 4517  a| *TP10YQCOM* a|*VectorImageOperationsQCOM*
+| 4518  a| *TP10UVQCOM* a|*VectorImageOperationsQCOM*
+| 4519  a| *UNORM_MIPI10QCOM* a|*VectorImageOperationsQCOM*
+| 4520  a| *UNORM_MIPI12QCOM* a|*VectorImageOperationsQCOM*
+| 4521  a| *UNSIGNED_MIPI10QCOM* a|*VectorImageOperationsQCOM*
+| 4522  a| *UNSIGNED_MIPI12QCOM* a|*VectorImageOperationsQCOM*
+| 4523  a| *CompressedRGBAQCOM* a|*VectorImageOperationsQCOM*
+| 4524  a| *CompressedRGBxQCOM* a|*VectorImageOperationsQCOM*
+| 4525  a| *CompressedNV12QCOM* a|*VectorImageOperationsQCOM*
+| 4526  a| *CompressedNV12YQCOM* a|*VectorImageOperationsQCOM*
+| 4527  a| *CompressedNV12UVQCOM* a|*VectorImageOperationsQCOM*
+| 4528  a| *CompressedP010QCOM* a|*VectorImageOperationsQCOM*
+| 4529  a| *CompressedP010YQCOM* a|*VectorImageOperationsQCOM*
+| 4530  a| *CompressedP010UVQCOM* a|*VectorImageOperationsQCOM*
+| 4531  a| *CompressedTP10QCOM* a|*VectorImageOperationsQCOM*
+| 4532  a| *CompressedTP10YQCOM* a|*VectorImageOperationsQCOM*
+| 4533  a| *CompressedTP10UVQCOM* a|*VectorImageOperationsQCOM*
+| 4534  a| *CompressedNV124RQCOM* a|*VectorImageOperationsQCOM*
+| 4535  a| *CompressedNV124RYQCOM* a|*VectorImageOperationsQCOM*
+| 4536  a| *CompressedNV124RUVQCOM* a|*VectorImageOperationsQCOM*
 |====
 
 [[Image_Channel_Order]]
@@ -2017,6 +2046,9 @@ Also see extension: {spirv}/EXT/SPV_EXT_shader_stencil_export.html[*SPV_EXT_shad
 | 5123  a| *ResourceHeapEXT* a|*DescriptorHeapEXT*
 
 <<Unified, Reserved>>.
+| 5190  a| *HitInstanceLevelAMDX* a|*RayTracingMultiLevelAccelerationStructureAMDX*
+
+<<Unified, Reserved>>.
 | 5253  a| *ViewportMaskNV* a|*ShaderViewportMaskNV*, *MeshShadingNV*
 
 <<Unified, Reserved>>.
@@ -2282,6 +2314,9 @@ Also see extension: {spirv}/NV/SPV_NV_cluster_acceleration_structure.html[*SPV_N
 <<Unified, Reserved>>.
 
 Also see extension: {spirv}/KHR/SPV_KHR_ray_cull_mask.html[*SPV_KHR_ray_cull_mask*]
+| 6186  a| *DeviceBarrierExecutionValidINTEL (DeviceBarrierValidINTEL)* a|*DeviceBarrierINTEL*
+
+<<Unified, Reserved>>.
 |====
 
 [[Selection_Control]]
@@ -2557,13 +2592,9 @@ Also see extension: {spirv}/KHR/SPV_KHR_vulkan_memory_model.html[*SPV_KHR_vulkan
 | 0x10000  a| *AliasScopeINTELMask* a|*MemoryAccessAliasingINTEL*
 
 <<Unified, Reserved>>.
-
-Also see extension: *SPV_INTEL_memory_access_aliasing*
 | 0x20000  a| *NoAliasINTELMask* a|*MemoryAccessAliasingINTEL*
 
 <<Unified, Reserved>>.
-
-Also see extension: *SPV_INTEL_memory_access_aliasing*
 |====
 
 [[Scope_-id-]]
@@ -3214,6 +3245,9 @@ Also see extension: {spirv}/QCOM/SPV_QCOM_bfloat16_muladd.html[*SPV_QCOM_bfloat1
 | 4506  a| *SubgroupSizeQCOM* a|<<Unified, Reserved>>.
 
 Also see extension: {spirv}/QCOM/SPV_QCOM_subgroup_size.html[*SPV_QCOM_subgroup_size*]
+| 4509  a| *VectorImageOperationsQCOM* a|<<Unified, Reserved>>.
+
+Also see extension: {spirv}/QCOM/SPV_QCOM_image_vector_read_write.html[*SPV_QCOM_image_vector_read_write*]
 | 4539  a| *MultipleWaitQueuesQCOM* a|<<Unified, Reserved>>.
 
 Also see extension: {spirv}/QCOM/SPV_QCOM_multiple_wait_queues.html[*SPV_QCOM_multiple_wait_queues*]
@@ -3304,6 +3338,16 @@ Also see extension: {spirv}/KHR/SPV_KHR_poison_freeze.html[*SPV_KHR_poison_freez
 <<Unified, Reserved>>.
 
 Also see extension: {spirv}/AMD/SPV_AMD_weak_linkage.html[*SPV_AMD_weak_linkage*]
+| 5191  a| *RayTracingMultiLevelAccelerationStructureAMDX* a|*RayTracingKHR*
+
+<<Unified, Reserved>>.
+
+Also see extension: {spirv}/AMDX/SPV_AMDX_multi_level_acceleration_structure.html[*SPV_AMDX_multi_level_acceleration_structure*]
+| 5192  a| *RayQueryMultiLevelAccelerationStructureAMDX* a|*RayQueryKHR*
+
+<<Unified, Reserved>>.
+
+Also see extension: {spirv}/AMDX/SPV_AMDX_multi_level_acceleration_structure.html[*SPV_AMDX_multi_level_acceleration_structure*]
 | 5249  a| *SampleMaskOverrideCoverageNV* a|*SampleRateShading*
 
 <<Unified, Reserved>>.
@@ -3621,6 +3665,19 @@ Also see extension: {spirv}/NV/SPV_NV_tensor_addressing.html[*SPV_NV_tensor_addr
 <<Unified, Reserved>>.
 
 Also see extension: {spirv}/NV/SPV_NV_cooperative_matrix_decode_vector.html[*SPV_NV_cooperative_matrix_decode_vector*]
+| 5453  a| *ShaderEarlyAndLateFragmentTestsEXT* a|*Shader*
+
+<<Unified, Reserved>>.
+
+Also see extension: {spirv}/EXT/SPV_EXT_shader_early_and_late_fragment_tests.html[*SPV_EXT_shader_early_and_late_fragment_tests*]
+| 5454  a| *CooperativeVectorEXT* a|<<Unified, Reserved>>.
+
+Also see extension: {spirv}/EXT/SPV_EXT_cooperative_vector.html[*SPV_EXT_cooperative_vector*]
+| 5455  a| *CooperativeVectorTrainingEXT* a|*CooperativeVectorEXT*
+
+<<Unified, Reserved>>.
+
+Also see extension: {spirv}/EXT/SPV_EXT_cooperative_vector.html[*SPV_EXT_cooperative_vector*]
 | 5568  a| *SubgroupShuffleINTEL* a|<<Unified, Reserved>>.
 
 Also see extension: {spirv}/INTEL/SPV_INTEL_subgroups.html[*SPV_INTEL_subgroups*]
@@ -3850,15 +3907,38 @@ Also see extensions: {spirv}/ALTERA/SPV_ALTERA_fpga_latency_control.html[*SPV_AL
 | 6174  a| *FPGAArgumentInterfacesALTERA (FPGAArgumentInterfacesINTEL)* a|<<Unified, Reserved>>.
 
 Also see extensions: {spirv}/ALTERA/SPV_ALTERA_fpga_argument_interfaces.html[*SPV_ALTERA_fpga_argument_interfaces*], {spirv}/INTEL/SPV_INTEL_fpga_argument_interfaces.html[*SPV_INTEL_fpga_argument_interfaces*]
+| 6185  a| *DeviceBarrierINTEL* a|<<Unified, Reserved>>.
+
+Also see extension: {spirv}/INTEL/SPV_INTEL_device_barrier.html[*SPV_INTEL_device_barrier*]
 | 6187  a| *GlobalVariableHostAccessINTEL* a|<<Unified, Reserved>>.
 
 Also see extension: {spirv}/INTEL/SPV_INTEL_global_variable_host_access.html[*SPV_INTEL_global_variable_host_access*]
 | 6189  a| *GlobalVariableFPGADecorationsALTERA (GlobalVariableFPGADecorationsINTEL)* a|<<Unified, Reserved>>.
 
 Also see extensions: {spirv}/ALTERA/SPV_ALTERA_global_variable_fpga_decorations.html[*SPV_ALTERA_global_variable_fpga_decorations*], {spirv}/INTEL/SPV_INTEL_global_variable_fpga_decorations.html[*SPV_INTEL_global_variable_fpga_decorations*]
+| 6207  a| *SubgroupBitcastShuffleINTEL* a|<<Unified, Reserved>>.
+
+Also see extension: {spirv}/INTEL/SPV_INTEL_subgroup_bitcast_shuffle.html[*SPV_INTEL_subgroup_bitcast_shuffle*]
+| 6209  a| *Float8MatrixMultiplyAccumulateINTEL* a|<<Unified, Reserved>>.
+
+Also see extension: {spirv}/INTEL/SPV_INTEL_subgroup_matrix_multiply_accumulate_float8.html[*SPV_INTEL_subgroup_matrix_multiply_accumulate_float8*]
+| 6210  a| *Float4MatrixMultiplyAccumulateINTEL* a|<<Unified, Reserved>>.
+
+Also see extension: {spirv}/INTEL/SPV_INTEL_subgroup_matrix_multiply_accumulate_float4.html[*SPV_INTEL_subgroup_matrix_multiply_accumulate_float4*]
+| 6215  a| *FloatConversionsFToFINTEL* a|<<Unified, Reserved>>.
+
+Also see extension: {spirv}/INTEL/SPV_INTEL_fp_conversions.html[*SPV_INTEL_fp_conversions*]
+| 6216  a| *FloatConversionsFToSINTEL* a|<<Unified, Reserved>>.
+
+Also see extension: {spirv}/INTEL/SPV_INTEL_fp_conversions.html[*SPV_INTEL_fp_conversions*]
 | 6220  a| *SubgroupBufferPrefetchINTEL* a|<<Unified, Reserved>>.
 
 Also see extension: {spirv}/INTEL/SPV_INTEL_subgroup_buffer_prefetch.html[*SPV_INTEL_subgroup_buffer_prefetch*]
+| 6226  a| *BFloat16ArithmeticEXT* a|*BFloat16TypeKHR*
+
+<<Unified, Reserved>>.
+
+Also see extension: {spirv}/EXT/SPV_EXT_bfloat16_arithmetic.html[*SPV_EXT_bfloat16_arithmetic*]
 | 6228  a| *Subgroup2DBlockIOINTEL* a|<<Unified, Reserved>>.
 
 Also see extension: {spirv}/INTEL/SPV_INTEL_2d_block_io.html[*SPV_INTEL_2d_block_io*]
@@ -3891,12 +3971,40 @@ Also see extension: *SPV_INTEL_function_variants*
 <<Unified, Reserved>>.
 
 Also see extension: *SPV_INTEL_function_variants*
+| 6255  a| *AtomicBFloat16AddINTEL* a|*BFloat16TypeKHR*
+
+<<Unified, Reserved>>.
+
+Also see extension: {spirv}/INTEL/SPV_INTEL_16bit_atomics.html[*SPV_INTEL_16bit_atomics*]
+| 6256  a| *AtomicBFloat16MinMaxINTEL* a|*BFloat16TypeKHR*
+
+<<Unified, Reserved>>.
+
+Also see extension: {spirv}/INTEL/SPV_INTEL_16bit_atomics.html[*SPV_INTEL_16bit_atomics*]
 | 6257  a| *PredicatedIOINTEL* a|<<Unified, Reserved>>.
 
 Also see extension: {spirv}/INTEL/SPV_INTEL_predicated_io.html[*SPV_INTEL_predicated_io*]
+| 6260  a| *AtomicInt16CompareExchangeINTEL* a|*Int16*
+
+<<Unified, Reserved>>.
+
+Also see extension: {spirv}/INTEL/SPV_INTEL_16bit_atomics.html[*SPV_INTEL_16bit_atomics*]
+| 6261  a| *Int16AtomicsINTEL* a|*AtomicInt16CompareExchangeINTEL*
+
+<<Unified, Reserved>>.
+
+Also see extension: {spirv}/INTEL/SPV_INTEL_16bit_atomics.html[*SPV_INTEL_16bit_atomics*]
+| 6262  a| *AtomicBFloat16LoadStoreINTEL* a|*BFloat16TypeKHR*
+
+<<Unified, Reserved>>.
+
+Also see extension: {spirv}/INTEL/SPV_INTEL_16bit_atomics.html[*SPV_INTEL_16bit_atomics*]
 | 6265  a| *RoundedDivideSqrtINTEL* a|<<Unified, Reserved>>.
 
 Also see extension: {spirv}/INTEL/SPV_INTEL_rounded_divide_sqrt.html[*SPV_INTEL_rounded_divide_sqrt*]
+| 6266  a| *PauseINTEL* a|<<Unified, Reserved>>.
+
+Also see extension: {spirv}/INTEL/SPV_INTEL_pause.html[*SPV_INTEL_pause*]
 | 6400  a| *GroupUniformArithmeticKHR* a|<<Unified, Reserved>>.
 
 Also see extension: {spirv}/KHR/SPV_KHR_uniform_group_instructions.html[*SPV_KHR_uniform_group_instructions*]
@@ -4165,7 +4273,14 @@ Also see extension: {spirv}/KHR/SPV_KHR_integer_dot_product.html[*SPV_KHR_intege
 
 This is a literal mask; it can be formed by combining the bits from multiple rows in the table below.
 
-Used by <<OpCooperativeMatrixMulAddKHR,*OpCooperativeMatrixMulAddKHR*>>, <<OpCooperativeVectorMatrixMulNV,*OpCooperativeVectorMatrixMulNV*>>,  and <<OpCooperativeVectorMatrixMulAddNV,*OpCooperativeVectorMatrixMulAddNV*>>.
+Used by:
+
+- <<OpCooperativeMatrixMulAddKHR,*OpCooperativeMatrixMulAddKHR*>>
+- <<OpCooperativeVectorMatrixMulNV,*OpCooperativeVectorMatrixMulNV*>>
+- <<OpCooperativeVectorMatrixMulAddNV,*OpCooperativeVectorMatrixMulAddNV*>>
+- <<OpCooperativeVectorMatrixMulEXT,*OpCooperativeVectorMatrixMulEXT*>>
+- <<OpCooperativeVectorMatrixMulAddEXT,*OpCooperativeVectorMatrixMulAddEXT*>>
+
 // PrintImmediateHeader
 [cols="^.^4,16a,15",role="fixedtable",options="header",width = "100%"]
 |====
@@ -4397,6 +4512,24 @@ Used by <<OpSubgroupMatrixMultiplyAccumulateINTEL,*OpSubgroupMatrixMultiplyAccum
 | 0x800  a| *MatrixBPackedFloat16INTEL* a|<<Unified, Reserved>>.
 | 0x1000  a| *MatrixAPackedBFloat16INTEL* a|<<Unified, Reserved>>.
 | 0x2000  a| *MatrixBPackedBFloat16INTEL* a|<<Unified, Reserved>>.
+| 0x4000  a| *MatrixAPackedFloat8E4M3INTEL* a|*Float8MatrixMultiplyAccumulateINTEL*
+
+<<Unified, Reserved>>.
+| 0x8000  a| *MatrixBPackedFloat8E4M3INTEL* a|*Float8MatrixMultiplyAccumulateINTEL*
+
+<<Unified, Reserved>>.
+| 0x10000  a| *MatrixAPackedFloat8E5M2INTEL* a|*Float8MatrixMultiplyAccumulateINTEL*
+
+<<Unified, Reserved>>.
+| 0x20000  a| *MatrixBPackedFloat8E5M2INTEL* a|*Float8MatrixMultiplyAccumulateINTEL*
+
+<<Unified, Reserved>>.
+| 0x40000  a| *MatrixAPackedFloat4E2M1INTEL* a|*Float4MatrixMultiplyAccumulateINTEL*
+
+<<Unified, Reserved>>.
+| 0x80000  a| *MatrixBPackedFloat4E2M1INTEL* a|*Float4MatrixMultiplyAccumulateINTEL*
+
+<<Unified, Reserved>>.
 |====
 
 [[Raw_Access_Chain_Operands]]
@@ -4469,10 +4602,10 @@ Used by <<OpTypeFloat,*OpTypeFloat*>>.
 [cols="^.^2,16a,15",role="fixedtable",options="header",width = "100%"]
 |====
 2+^.^| Cooperative Vector Matrix Layout| <<Capability,Enabling Capabilities>>
-| 0  a| *RowMajorNV* a|<<Unified, Reserved>>.
-| 1  a| *ColumnMajorNV* a|<<Unified, Reserved>>.
-| 2  a| *InferencingOptimalNV* a|<<Unified, Reserved>>.
-| 3  a| *TrainingOptimalNV* a|<<Unified, Reserved>>.
+| 0  a| *RowMajorEXT (RowMajorNV)* a|<<Unified, Reserved>>.
+| 1  a| *ColumnMajorEXT (ColumnMajorNV)* a|<<Unified, Reserved>>.
+| 2  a| *InferencingOptimalEXT (InferencingOptimalNV)* a|<<Unified, Reserved>>.
+| 3  a| *TrainingOptimalEXT (TrainingOptimalNV)* a|<<Unified, Reserved>>.
 |====
 
 [[Cooperative_Vector_Matrix_Component_Type]]
@@ -4481,21 +4614,21 @@ Used by <<OpTypeFloat,*OpTypeFloat*>>.
 [cols="^.^2,16a,15",role="fixedtable",options="header",width = "100%"]
 |====
 2+^.^| Cooperative Vector Matrix Component Type| <<Capability,Enabling Capabilities>>
-| 0  a| *Float16NV* a|<<Unified, Reserved>>.
-| 1  a| *Float32NV* a|<<Unified, Reserved>>.
-| 2  a| *Float64NV* a|<<Unified, Reserved>>.
-| 3  a| *SignedInt8NV* a|<<Unified, Reserved>>.
-| 4  a| *SignedInt16NV* a|<<Unified, Reserved>>.
-| 5  a| *SignedInt32NV* a|<<Unified, Reserved>>.
-| 6  a| *SignedInt64NV* a|<<Unified, Reserved>>.
-| 7  a| *UnsignedInt8NV* a|<<Unified, Reserved>>.
-| 8  a| *UnsignedInt16NV* a|<<Unified, Reserved>>.
-| 9  a| *UnsignedInt32NV* a|<<Unified, Reserved>>.
-| 10  a| *UnsignedInt64NV* a|<<Unified, Reserved>>.
-| 1000491000  a| *SignedInt8PackedNV* a|<<Unified, Reserved>>.
-| 1000491001  a| *UnsignedInt8PackedNV* a|<<Unified, Reserved>>.
-| 1000491002  a| *FloatE4M3NV* a|<<Unified, Reserved>>.
-| 1000491003  a| *FloatE5M2NV* a|<<Unified, Reserved>>.
+| 0  a| *Float16EXT (Float16NV)* a|<<Unified, Reserved>>.
+| 1  a| *Float32EXT (Float32NV)* a|<<Unified, Reserved>>.
+| 2  a| *Float64EXT (Float64NV)* a|<<Unified, Reserved>>.
+| 3  a| *SignedInt8EXT (SignedInt8NV)* a|<<Unified, Reserved>>.
+| 4  a| *SignedInt16EXT (SignedInt16NV)* a|<<Unified, Reserved>>.
+| 5  a| *SignedInt32EXT (SignedInt32NV)* a|<<Unified, Reserved>>.
+| 6  a| *SignedInt64EXT (SignedInt64NV)* a|<<Unified, Reserved>>.
+| 7  a| *UnsignedInt8EXT (UnsignedInt8NV)* a|<<Unified, Reserved>>.
+| 8  a| *UnsignedInt16EXT (UnsignedInt16NV)* a|<<Unified, Reserved>>.
+| 9  a| *UnsignedInt32EXT (UnsignedInt32NV)* a|<<Unified, Reserved>>.
+| 10  a| *UnsignedInt64EXT (UnsignedInt64NV)* a|<<Unified, Reserved>>.
+| 1000491000  a| *SignedInt8PackedEXT (SignedInt8PackedNV)* a|<<Unified, Reserved>>.
+| 1000491001  a| *UnsignedInt8PackedEXT (UnsignedInt8PackedNV)* a|<<Unified, Reserved>>.
+| 1000491002  a| *FloatE4M3EXT (FloatE4M3NV)* a|<<Unified, Reserved>>.
+| 1000491003  a| *FloatE5M2EXT (FloatE5M2NV)* a|<<Unified, Reserved>>.
 |====
 
 [[Gather_Modes]]
@@ -4508,6 +4641,19 @@ Used by <<OpTypeFloat,*OpTypeFloat*>>.
 | 1  a| *GatherDQCOM* a|<<Unified, Reserved>>.
 | 2  a| *GatherH2QCOM* a|<<Unified, Reserved>>.
 | 3  a| *GatherV2QCOM* a|<<Unified, Reserved>>.
+|====
+
+[[Access_Shape]]
+==== Access Shape
+Used by <<OpImageVectorReadQCOM,*OpImageVectorReadQCOM*>> and <<OpImageVectorWriteQCOM,*OpImageVectorWriteQCOM*>>.
+// PrintImmediateHeader
+[cols="^.^2,16a,15",role="fixedtable",options="header",width = "100%"]
+|====
+2+^.^| Access Shape| <<Capability,Enabling Capabilities>>
+| 0  a| *AccessShape2x1QCOM* a|<<Unified, Reserved>>.
+| 1  a| *AccessShape3x1QCOM* a|<<Unified, Reserved>>.
+| 2  a| *AccessShape4x1QCOM* a|<<Unified, Reserved>>.
+| 3  a| *AccessShape2x2QCOM* a|<<Unified, Reserved>>.
 |====
 <<<
 
@@ -4586,6 +4732,21 @@ Reserved.
  | _<id>_ +
 _Result Type_ | <<ResultId,_Result <id>_ >> | _<id>_ +
 _Type_
+
+|=====
+[%unbreakable,cols="1,2,3*3",role="fixedtable",width="100%"]
+|=====
+4+a|[[OpReadClockKHR]]*OpReadClockKHR* +
+ +
+Reserved.
+1+|<<Capability,Capability>>: +
+*ShaderClockKHR*
+
+
+<<Unified, Reserved>>.| 4 | 5056
+ | _<id>_ +
+_Result Type_ | <<ResultId,_Result <id>_ >> | <<Scope_-id-,_Scope <id>_>> +
+_Scope_
 
 |=====
 [%unbreakable,cols="1,2,2*3",role="fixedtable",width="100%"]
@@ -4676,6 +4837,20 @@ Reserved.
  | _<id>_ +
 _Result Type_ | <<ResultId,_Result <id>_ >> | _<id>_ +
 _Target_
+
+|=====
+[%unbreakable,cols="1,2,1*3",role="fixedtable",width="100%"]
+|=====
+2+a|[[OpPauseINTEL]]*OpPauseINTEL* +
+ +
+Reserved.
+1+|<<Capability,Capability>>: +
+*PauseINTEL*
+
+
+<<Unified, Reserved>>.| 2 | 6267
+ | _<id>_ +
+_Clocks_
 
 |=====
 <<<
@@ -4989,6 +5164,47 @@ _Member_ | <<Decoration,_Decoration_>> +
  | <<Literal,_Literal_>> +
 See <<Decoration,_Decoration_>>. | _Optional <<Literal, Literals>>_ +
 See <<Decoration,_Decoration_>>.
+
+|=====
+[%unbreakable,cols="1,2,1*3",role="fixedtable",width="100%"]
+|=====
+2+a|[[OpAliasDomainDeclINTEL]]*OpAliasDomainDeclINTEL* +
+ +
+Reserved.
+1+|<<Capability,Capability>>: +
+*MemoryAccessAliasingINTEL*
+
+
+<<Unified, Reserved>>.| 2 | 5911
+ | <<ResultId,_Result <id>_ >> 0+|
+
+|=====
+[%unbreakable,cols="1,2,2*3",role="fixedtable",width="100%"]
+|=====
+3+a|[[OpAliasScopeDeclINTEL]]*OpAliasScopeDeclINTEL* +
+ +
+Reserved.
+1+|<<Capability,Capability>>: +
+*MemoryAccessAliasingINTEL*
+
+
+<<Unified, Reserved>>.| 3 | 5912
+ | <<ResultId,_Result <id>_ >> | _<id>_ +
+_Alias Domain_
+
+|=====
+[%unbreakable,cols="3,2,2*3",role="fixedtable",width="100%"]
+|=====
+3+a|[[OpAliasScopeListDeclINTEL]]*OpAliasScopeListDeclINTEL* +
+ +
+Reserved.
+1+|<<Capability,Capability>>: +
+*MemoryAccessAliasingINTEL*
+
+
+<<Unified, Reserved>>.| 2 + variable | 5913
+ | <<ResultId,_Result <id>_ >> | _<id>, <id>, ..._ +
+_AliasScope 1, AliasScope 2, ..._
 
 |=====
 <<<
@@ -5751,6 +5967,23 @@ _HasDimensions_ | _<id>, <id>, ..._ +
 _p_
 
 |=====
+[%unbreakable,cols="1,2,5*3",role="fixedtable",width="100%"]
+|=====
+5+a|[[OpTypeCooperativeVectorMatrixEXT]]*OpTypeCooperativeVectorMatrixEXT* +
+ +
+Reserved.
+2+|<<Capability,Capability>>: +
+*CooperativeVectorEXT*, *CooperativeVectorTrainingEXT*
+
+
+<<Unified, Reserved>>.| 6 | 5387
+ | <<ResultId,_Result <id>_ >> | _<id>_ +
+_Component Type_ | _<id>_ +
+_Rows_ | _<id>_ +
+_Columns_ | _<id>_ +
+_Use_
+
+|=====
 [%unbreakable,cols="1,2,2*3",role="fixedtable",width="100%"]
 |=====
 3+a|[[OpTypeBufferSurfaceINTEL]]*OpTypeBufferSurfaceINTEL* +
@@ -6404,7 +6637,7 @@ _Pointer_ must point to *Generic* <<Storage_Class,Storage Class>>.
 
 _Result Type_ must be an <<OpTypeInt,OpTypeInt>> with 32-bit _Width_ and 0 _Signedness_.
 1+|<<Capability,Capability>>: +
-*Kernel*
+*GenericPointer*
 | 4 | 69
  | _<id>_ +
 _Result Type_ | <<ResultId,_Result <id>_ >> | _<id>_ +
@@ -7996,6 +8229,43 @@ _Reference Coordinates_ | _<id>_ +
 _Block Size_
 
 |=====
+[%unbreakable,cols="1,2,6*3",role="fixedtable",width="100%"]
+|=====
+6+a|[[OpImageVectorReadQCOM]]*OpImageVectorReadQCOM* +
+ +
+Reserved.
+2+|<<Capability,Capability>>: +
+*VectorImageOperationsQCOM*
+
+
+<<Unified, Reserved>>.| 7 | 4537
+ | _<id>_ +
+_Result Type_ | <<ResultId,_Result <id>_ >> | _<id>_ +
+_Texture Sampled Image_ | _<id>_ +
+_Coordinate_ | _<id>_ +
+_Component Id_ | <<Access_Shape,_Access Shape_>> +
+_Shape_
+
+|=====
+[%unbreakable,cols="1,2,6*3",role="fixedtable",width="100%"]
+|=====
+6+a|[[OpImageVectorWriteQCOM]]*OpImageVectorWriteQCOM* +
+ +
+Reserved.
+2+|<<Capability,Capability>>: +
+*VectorImageOperationsQCOM*
+
+
+<<Unified, Reserved>>.| 7 | 4538
+ | _<id>_ +
+_Image_ | _<id>_ +
+_Coordinate_ | <<Access_Shape,_Access Shape_>> +
+_Shape_ | <<Image_Format,_Image Format_>> +
+_Format_ | _<id>_ +
+_Value 0_ | _<id>_ +
+_Value 1_
+
+|=====
 [%unbreakable,cols="3,2,8*3",role="fixedtable",width="100%"]
 |=====
 7+a|[[OpImageGatherQCOM]]*OpImageGatherQCOM* +
@@ -8316,7 +8586,7 @@ _Pointer_ must point to the *Workgroup*, *CrossWorkgroup*, or *Function* <<Stora
 
 _Result Type_ and _Pointer_ must point to the same type.
 1+|<<Capability,Capability>>: +
-*Kernel*
+*GenericPointer*
 | 4 | 121
  | _<id>_ +
 _Result Type_ | <<ResultId,_Result <id>_ >> | _<id>_ +
@@ -8335,7 +8605,7 @@ _Pointer_ must point to the *Generic* <<Storage_Class,Storage Class>>.
 
 _Result Type_ and _Pointer_ must point to the same type.
 1+|<<Capability,Capability>>: +
-*Kernel*
+*GenericPointer*
 | 4 | 122
  | _<id>_ +
 _Result Type_ | <<ResultId,_Result <id>_ >> | _<id>_ +
@@ -8354,7 +8624,7 @@ _Pointer_ must have a type of <<OpTypePointer,*OpTypePointer*>> whose _Type_ is 
 
 _Storage_ must be one of the following literal values from <<Storage_Class,Storage Class>>: *Workgroup*, *CrossWorkgroup*, or *Function*.
 2+|<<Capability,Capability>>: +
-*Kernel*
+*GenericPointer*
 | 5 | 123
  | _<id>_ +
 _Result Type_ | <<ResultId,_Result <id>_ >> | _<id>_ +
@@ -8477,6 +8747,57 @@ Reserved.
  | _<id>_ +
 _Result Type_ | <<ResultId,_Result <id>_ >> | _<id>_ +
 _BFloat16 Value_
+
+|=====
+[%unbreakable,cols="3,2,5*3",role="fixedtable",width="100%"]
+|=====
+5+a|[[OpStochasticRoundFToFINTEL]]*OpStochasticRoundFToFINTEL* +
+ +
+Reserved.
+2+|<<Capability,Capability>>: +
+*FloatConversionsFToFINTEL*
+
+
+<<Unified, Reserved>>.| 5 + variable | 6217
+ | _<id>_ +
+_Result Type_ | <<ResultId,_Result <id>_ >> | _<id>_ +
+_Value_ | _<id>_ +
+_Seed_ | Optional +
+_<id>_ +
+_Next Seed_
+
+|=====
+[%unbreakable,cols="3,2,5*3",role="fixedtable",width="100%"]
+|=====
+5+a|[[OpClampStochasticRoundFToSINTEL]]*OpClampStochasticRoundFToSINTEL* +
+ +
+Reserved.
+2+|<<Capability,Capability>>: +
+*FloatConversionsFToSINTEL*
+
+
+<<Unified, Reserved>>.| 5 + variable | 6219
+ | _<id>_ +
+_Result Type_ | <<ResultId,_Result <id>_ >> | _<id>_ +
+_Value_ | _<id>_ +
+_Seed_ | Optional +
+_<id>_ +
+_Next Seed_
+
+|=====
+[%unbreakable,cols="1,2,3*3",role="fixedtable",width="100%"]
+|=====
+4+a|[[OpClampConvertFToSINTEL]]*OpClampConvertFToSINTEL* +
+ +
+Reserved.
+1+|<<Capability,Capability>>: +
+*FloatConversionsFToSINTEL*
+
+
+<<Unified, Reserved>>.| 4 | 6424
+ | _<id>_ +
+_Result Type_ | <<ResultId,_Result <id>_ >> | _<id>_ +
+_Value_
 
 |=====
 [%unbreakable,cols="1,2,3*3",role="fixedtable",width="100%"]
@@ -12489,6 +12810,21 @@ _Height_ | _<id>_ +
 _Data_
 
 |=====
+[%unbreakable,cols="1,2,3*3",role="fixedtable",width="100%"]
+|=====
+4+a|[[OpSubgroupBitcastShuffleINTEL]]*OpSubgroupBitcastShuffleINTEL* +
+ +
+Reserved.
+1+|<<Capability,Capability>>: +
+*SubgroupBitcastShuffleINTEL*
+
+
+<<Unified, Reserved>>.| 4 | 6208
+ | _<id>_ +
+_Result Type_ | <<ResultId,_Result <id>_ >> | _<id>_ +
+_Operand_
+
+|=====
 [%unbreakable,cols="3,2,3*3",role="fixedtable",width="100%"]
 |=====
 4+a|[[OpSubgroupBlockPrefetchINTEL]]*OpSubgroupBlockPrefetchINTEL* +
@@ -14790,6 +15126,100 @@ _Value_
 
 |=====
 <<<
+[[Cooperative Vector]]
+==== Cooperative Vector Instructions
+[%unbreakable,cols="1,2,6*3",role="fixedtable",width="100%"]
+|=====
+6+a|[[OpCooperativeVectorMatrixLoadEXT]]*OpCooperativeVectorMatrixLoadEXT* +
+ +
+Reserved.
+2+|<<Capability,Capability>>: +
+*CooperativeVectorEXT*
+
+
+<<Unified, Reserved>>.| 7 | 5450
+ | _<id>_ +
+_Result Type_ | <<ResultId,_Result <id>_ >> | _<id>_ +
+_Pointer_ | _<id>_ +
+_Memory Layout_ | _<id>_ +
+_Transpose_ | _<id>_ +
+_Matrix Stride_
+
+|=====
+[%unbreakable,cols="3,2,6*3",role="fixedtable",width="100%"]
+|=====
+6+a|[[OpCooperativeVectorMatrixMulEXT]]*OpCooperativeVectorMatrixMulEXT* +
+ +
+Reserved.
+2+|<<Capability,Capability>>: +
+*CooperativeVectorEXT*
+
+
+<<Unified, Reserved>>.| 6 + variable | 5451
+ | _<id>_ +
+_Result Type_ | <<ResultId,_Result <id>_ >> | _<id>_ +
+_Matrix_ | _<id>_ +
+_Input_ | _<id>_ +
+_Input Interpretation_ | Optional +
+<<Cooperative_Matrix_Operands,_Cooperative Matrix Operands_>> +
+_Cooperative Matrix Operands_
+
+|=====
+[%unbreakable,cols="3,2,7*3",role="fixedtable",width="100%"]
+|=====
+7+a|[[OpCooperativeVectorMatrixMulAddEXT]]*OpCooperativeVectorMatrixMulAddEXT* +
+ +
+Reserved.
+2+|<<Capability,Capability>>: +
+*CooperativeVectorEXT*
+
+
+<<Unified, Reserved>>.| 7 + variable | 5452
+ | _<id>_ +
+_Result Type_ | <<ResultId,_Result <id>_ >> | _<id>_ +
+_Matrix_ | _<id>_ +
+_Input_ | _<id>_ +
+_Input Interpretation_ | _<id>_ +
+_Bias_ | Optional +
+<<Cooperative_Matrix_Operands,_Cooperative Matrix Operands_>> +
+_Cooperative Matrix Operands_
+
+|=====
+[%unbreakable,cols="1,2,4*3",role="fixedtable",width="100%"]
+|=====
+4+a|[[OpCooperativeVectorOuterProductEXT]]*OpCooperativeVectorOuterProductEXT* +
+ +
+Reserved.
+2+|<<Capability,Capability>>: +
+*CooperativeVectorTrainingEXT*
+
+
+<<Unified, Reserved>>.| 5 | 5453
+ | _<id>_ +
+_Result Type_ | <<ResultId,_Result <id>_ >> | _<id>_ +
+_A_ | _<id>_ +
+_B_
+
+|=====
+[%unbreakable,cols="3,2,4*3",role="fixedtable",width="100%"]
+|=====
+4+a|[[OpCooperativeVectorMatrixAccumulateEXT]]*OpCooperativeVectorMatrixAccumulateEXT* +
+ +
+Reserved.
+2+|<<Capability,Capability>>: +
+*CooperativeVectorTrainingEXT*
+
+
+<<Unified, Reserved>>.| 4 + variable | 5454
+ | _<id>_ +
+_Pointer_ | _<id>_ +
+_Accumulator_ | _<id>_ +
+_Memory Layout_ | Optional +
+_<id>_ +
+_Matrix Stride_
+
+|=====
+<<<
 [[Tensor]]
 ==== Tensor Instructions
 [%unbreakable,cols="3,2,5*3",role="fixedtable",width="100%"]
@@ -15148,21 +15578,6 @@ _Coordinate_ | _<id>_ +
 _Fragment Index_
 
 |=====
-[%unbreakable,cols="1,2,3*3",role="fixedtable",width="100%"]
-|=====
-4+a|[[OpReadClockKHR]]*OpReadClockKHR* +
- +
-Reserved.
-1+|<<Capability,Capability>>: +
-*ShaderClockKHR*
-
-
-<<Unified, Reserved>>.| 4 | 5056
- | _<id>_ +
-_Result Type_ | <<ResultId,_Result <id>_ >> | <<Scope_-id-,_Scope <id>_>> +
-_Scope_
-
-|=====
 [%unbreakable,cols="1,2,5*3",role="fixedtable",width="100%"]
 |=====
 5+a|[[OpAllocateNodePayloadsAMDX]]*OpAllocateNodePayloadsAMDX* +
@@ -15282,13 +15697,157 @@ Reserved.
 _Literal String_
 
 |=====
+[%unbreakable,cols="1,2,3*3",role="fixedtable",width="100%"]
+|=====
+4+a|[[OpGetInstanceCustomIndexAtLevelAMDX]]*OpGetInstanceCustomIndexAtLevelAMDX* +
+ +
+Reserved.
+1+|<<Capability,Capability>>: +
+*RayTracingMultiLevelAccelerationStructureAMDX*
+
+
+<<Unified, Reserved>>.| 4 | 5193
+ | _<id>_ +
+_Result Type_ | <<ResultId,_Result <id>_ >> | _<id>_ +
+_Level_
+
+|=====
+[%unbreakable,cols="1,2,3*3",role="fixedtable",width="100%"]
+|=====
+4+a|[[OpGetInstanceIdAtLevelAMDX]]*OpGetInstanceIdAtLevelAMDX* +
+ +
+Reserved.
+1+|<<Capability,Capability>>: +
+*RayTracingMultiLevelAccelerationStructureAMDX*
+
+
+<<Unified, Reserved>>.| 4 | 5194
+ | _<id>_ +
+_Result Type_ | <<ResultId,_Result <id>_ >> | _<id>_ +
+_Level_
+
+|=====
+[%unbreakable,cols="1,2,3*3",role="fixedtable",width="100%"]
+|=====
+4+a|[[OpGetObjectToWorldAtLevelAMDX]]*OpGetObjectToWorldAtLevelAMDX* +
+ +
+Reserved.
+1+|<<Capability,Capability>>: +
+*RayTracingMultiLevelAccelerationStructureAMDX*
+
+
+<<Unified, Reserved>>.| 4 | 5195
+ | _<id>_ +
+_Result Type_ | <<ResultId,_Result <id>_ >> | _<id>_ +
+_Level_
+
+|=====
+[%unbreakable,cols="1,2,3*3",role="fixedtable",width="100%"]
+|=====
+4+a|[[OpGetWorldToObjectAtLevelAMDX]]*OpGetWorldToObjectAtLevelAMDX* +
+ +
+Reserved.
+1+|<<Capability,Capability>>: +
+*RayTracingMultiLevelAccelerationStructureAMDX*
+
+
+<<Unified, Reserved>>.| 4 | 5196
+ | _<id>_ +
+_Result Type_ | <<ResultId,_Result <id>_ >> | _<id>_ +
+_Level_
+
+|=====
+[%unbreakable,cols="1,2,4*3",role="fixedtable",width="100%"]
+|=====
+4+a|[[OpRayQueryGetIntersectionInstanceLevelAMDX]]*OpRayQueryGetIntersectionInstanceLevelAMDX* +
+ +
+Reserved.
+2+|<<Capability,Capability>>: +
+*RayQueryMultiLevelAccelerationStructureAMDX*
+
+
+<<Unified, Reserved>>.| 5 | 5197
+ | _<id>_ +
+_Result Type_ | <<ResultId,_Result <id>_ >> | _<id>_ +
+_Ray Query_ | _<id>_ +
+_Intersection_
+
+|=====
+[%unbreakable,cols="1,2,5*3",role="fixedtable",width="100%"]
+|=====
+5+a|[[OpRayQueryGetIntersectionInstanceCustomIndexAtLevelAMDX]]*OpRayQueryGetIntersectionInstanceCustomIndexAtLevelAMDX* +
+ +
+Reserved.
+2+|<<Capability,Capability>>: +
+*RayQueryMultiLevelAccelerationStructureAMDX*
+
+
+<<Unified, Reserved>>.| 6 | 5198
+ | _<id>_ +
+_Result Type_ | <<ResultId,_Result <id>_ >> | _<id>_ +
+_Ray Query_ | _<id>_ +
+_Intersection_ | _<id>_ +
+_Level_
+
+|=====
+[%unbreakable,cols="1,2,5*3",role="fixedtable",width="100%"]
+|=====
+5+a|[[OpRayQueryGetIntersectionInstanceIdAtLevelAMDX]]*OpRayQueryGetIntersectionInstanceIdAtLevelAMDX* +
+ +
+Reserved.
+2+|<<Capability,Capability>>: +
+*RayQueryMultiLevelAccelerationStructureAMDX*
+
+
+<<Unified, Reserved>>.| 6 | 5199
+ | _<id>_ +
+_Result Type_ | <<ResultId,_Result <id>_ >> | _<id>_ +
+_Ray Query_ | _<id>_ +
+_Intersection_ | _<id>_ +
+_Level_
+
+|=====
+[%unbreakable,cols="1,2,5*3",role="fixedtable",width="100%"]
+|=====
+5+a|[[OpRayQueryGetIntersectionObjectToWorldAtLevelAMDX]]*OpRayQueryGetIntersectionObjectToWorldAtLevelAMDX* +
+ +
+Reserved.
+2+|<<Capability,Capability>>: +
+*RayQueryMultiLevelAccelerationStructureAMDX*
+
+
+<<Unified, Reserved>>.| 6 | 5200
+ | _<id>_ +
+_Result Type_ | <<ResultId,_Result <id>_ >> | _<id>_ +
+_Ray Query_ | _<id>_ +
+_Intersection_ | _<id>_ +
+_Level_
+
+|=====
+[%unbreakable,cols="1,2,5*3",role="fixedtable",width="100%"]
+|=====
+5+a|[[OpRayQueryGetIntersectionWorldToObjectAtLevelAMDX]]*OpRayQueryGetIntersectionWorldToObjectAtLevelAMDX* +
+ +
+Reserved.
+2+|<<Capability,Capability>>: +
+*RayQueryMultiLevelAccelerationStructureAMDX*
+
+
+<<Unified, Reserved>>.| 6 | 5201
+ | _<id>_ +
+_Result Type_ | <<ResultId,_Result <id>_ >> | _<id>_ +
+_Ray Query_ | _<id>_ +
+_Intersection_ | _<id>_ +
+_Level_
+
+|=====
 [%unbreakable,cols="1,2,14*3",role="fixedtable",width="100%"]
 |=====
 12+a|[[OpHitObjectRecordHitMotionNV]]*OpHitObjectRecordHitMotionNV* +
  +
 Reserved.
 4+|<<Capability,Capability>>: +
-*ShaderInvocationReorderNV*, *RayTracingMotionBlurNV*
+*ShaderInvocationReorderNV*
 
 
 <<Unified, Reserved>>.| 15 | 5249
@@ -15315,7 +15874,7 @@ _HitObject Attributes_
  +
 Reserved.
 4+|<<Capability,Capability>>: +
-*ShaderInvocationReorderNV*, *RayTracingMotionBlurNV*
+*ShaderInvocationReorderNV*
 
 
 <<Unified, Reserved>>.| 14 | 5250
@@ -15341,7 +15900,7 @@ _HitObject Attributes_
  +
 Reserved.
 2+|<<Capability,Capability>>: +
-*ShaderInvocationReorderNV*, *RayTracingMotionBlurNV*
+*ShaderInvocationReorderNV*
 
 
 <<Unified, Reserved>>.| 8 | 5251
@@ -15421,7 +15980,7 @@ _Hit Object_
  +
 Reserved.
 4+|<<Capability,Capability>>: +
-*ShaderInvocationReorderNV*, *RayTracingMotionBlurNV*
+*ShaderInvocationReorderNV*
 
 
 <<Unified, Reserved>>.| 14 | 5256
@@ -16063,7 +16622,7 @@ _Ray Tmax_
  +
 Reserved.
 3+|<<Capability,Capability>>: +
-*ShaderInvocationReorderEXT*, *RayTracingMotionBlurNV*
+*ShaderInvocationReorderEXT*
 
 
 <<Unified, Reserved>>.| 9 | 5306
@@ -16177,7 +16736,7 @@ _Bits_
  +
 Reserved.
 4+|<<Capability,Capability>>: +
-*ShaderInvocationReorderEXT*, *RayTracingMotionBlurNV*
+*ShaderInvocationReorderEXT*
 
 
 <<Unified, Reserved>>.| 14 + variable | 5312
@@ -16265,7 +16824,7 @@ _Payload_
  +
 Reserved.
 4+|<<Capability,Capability>>: +
-*ShaderInvocationReorderEXT*, *RayTracingMotionBlurNV*
+*ShaderInvocationReorderEXT*
 
 
 <<Unified, Reserved>>.| 14 | 5317
@@ -16320,7 +16879,7 @@ _Payload_
  +
 Reserved.
 1+|<<Capability,Capability>>: +
-*ShaderInvocationReorderEXT*, *RayTracingMotionBlurNV*
+*ShaderInvocationReorderEXT*
 
 
 <<Unified, Reserved>>.| 4 | 5320
